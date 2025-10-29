@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "name": "Auto Build & Dev",
+  "description": "Automatically runs npm run build and npm run dev when file contents change or new files are added, and fixes lint errors without changing core logic. Wait until the agent has finished building the project.",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [
+      "src/**/*",
+      "package.json",
+      "tsconfig.json",
+      "eslint.config.js",
+      "devvit.json",
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.jsx",
+      "*.css",
+      "*.html",
+      "src/"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Files have changed in the project. Please:\n\n1. Run `npm run build` to build the project\n2. Run `npm run dev` to start the development server\n3. Check for and fix any ESLint errors without changing the core functionality of the code\n4. Look for opportunities to improve the project overall (code quality, performance, best practices)\n5. Ensure the Devvit React application continues to work properly\n\nFocus on maintaining the existing functionality while improving code quality and fixing any linting issues that appear.\n\nRepeat thie everytime the project is updated."
+  }
+}

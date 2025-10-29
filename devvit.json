@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "worddeck",
+  "version": "1.0.0",
+  "description": "An engaging word-finding game where players discover words in an 8×6 letter grid. Features real-time scoring, community leaderboards, chat functionality, and timed 4-minute sessions.",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "media": {
+    "dir": "assets"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "🎮 Create Word Deck Game",
+        "description": "Start a new Word Deck Challenge for your community",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "📅 Create Daily Challenge",
+        "description": "Create today's daily Word Deck Challenge (one per day)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/daily-post-create"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on-app-install"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "asUser": ["SUBMIT_POST"]
+    }
+  },
+  "dev": {
+    "subreddit": "worddeck_dev"
+  }
+}
